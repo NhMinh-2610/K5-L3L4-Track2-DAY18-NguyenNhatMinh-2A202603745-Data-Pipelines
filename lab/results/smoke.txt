@@ -1,0 +1,13 @@
+=== LAB 18 Smoke Run ===
+[M1 Delete Visibility]  batch_saw_delete=False | tombstones=1
+[M2 Outbox Atomic]      committed=True | rollback_orders=0 | rollback_outbox=0
+[M3 Crash & Replay]     merge_matches_golden=True | append_corrupted=True
+[M3 Controls]           golden=5 rows/2650000 VND | append=12->16 rows | replay_extra_rows=4
+[M4 Slot Hygiene]       alert_triggered=True | lag_paused=50918 | lag_after_hb=0 | retained_after_drop=0
+[M5 Schema BACKWARD]    v1_baseline: compatible=True | registered_version=1 | reasons=[]
+[M5 Schema BACKWARD]    v2_additive_with_default: compatible=True | registered_version=2 | reasons=[]
+[M5 Schema BACKWARD]    v3_breaking_required_no_default: compatible=False | registered_version=None | reasons=['New required field customs_clearance_code has no default']
+[M5 Schema BACKWARD]    v4_breaking_type_change: compatible=False | registered_version=None | reasons=['Field cod_amount_vnd changes type from int to string']
+Saved evidence: lab\results\lab-evidence.json
+Saved evidence: lab\results\m3-proof.json
+Smoke run completed. Run pytest to verify all milestones and edge cases.

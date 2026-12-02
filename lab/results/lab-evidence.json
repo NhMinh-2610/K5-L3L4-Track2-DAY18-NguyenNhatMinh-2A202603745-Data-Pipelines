@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-02T10:21:49.215217+00:00",
+    "python": "3.13.7",
+    "python_executable": "C:\\Users\\nnhat\\OneDrive - Hanoi University of Science and Technology\\Documents\\Nguyen_Nhat_Minh\\HUST\\Git\\K5-L3L4-Track2-DAY18-NguyenNhatMinh-2A202603745-Data-Pipelines\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pytest": "8.4.2",
+    "crash_after_n": 4,
+    "file_sha256": {
+      "lab/src/template.py": "55403343f4ce1bd364c570896b2c8c8562453bbd9df38c247227342f378b66e4",
+      "lab/config/FROZEN.sha256": "1927269bc2a6cd7e8d2818945bd1582bf9d6b157a9d147e69143da221e20eac2",
+      "lab/raw-data/logix_cod_events.jsonl": "3546ad9c595186e1c0996c2b9a885a9cc25f5ea2eb93ec7ff7af51df2b39fc82",
+      "lab/raw-data/logix_shipments_seed.json": "e41ad0ab70d1ac359c6a82fc8899cc6e6471eb250d579da123c4c9acbbb88878",
+      "lab/raw-data/schema_versions.json": "96827c9356b8e91cb90e3c7ed336ba6bb5eab5bd48c9873d748817838d22351b"
+    }
+  },
+  "m1": {
+    "batch_shipment_ids": [
+      "LX-1001",
+      "LX-1002",
+      "LX-1003",
+      "LX-1004",
+      "LX-1005",
+      "LX-1006",
+      "LX-1007",
+      "LX-1008",
+      "LX-HOP-001"
+    ],
+    "batch_saw_delete": false,
+    "batch_saw_intermediate_failed": false,
+    "cdc_delete_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": {
+          "op": "d",
+          "lsn": 14,
+          "ts_ms": 1764664000000,
+          "before": {
+            "cod_amount_vnd": 1500000,
+            "depot_id": "HN-CG",
+            "shipment_id": "LX-DEL-001",
+            "status": "CREATED",
+            "updated_at_ms": 1764657900000
+          },
+          "after": null,
+          "source": {
+            "db": "logix_ops",
+            "table": "cod_shipments"
+          }
+        }
+      }
+    ],
+    "tombstone_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": null
+      }
+    ],
+    "cdc_hop_statuses": [
+      "CREATED",
+      "IN_TRANSIT",
+      "DELIVERY_FAILED",
+      "COD_COLLECTED"
+    ]
+  },
+  "m2": {
+    "committed": true,
+    "success_order_count": 1,
+    "success_outbox_count": 1,
+    "failure_raised": true,
+    "rollback_order_count": 0,
+    "rollback_outbox_count": 0,
+    "routed_message": {
+      "topic": "logix.outbox.event.Shipment",
+      "key": "LX-SMOKE-1",
+      "value": {
+        "cod_amount_vnd": 100000,
+        "depot_id": "HN-CG",
+        "shipment_id": "LX-SMOKE-1",
+        "status": "CREATED",
+        "updated_at_ms": 1764665100000
+      },
+      "headers": {
+        "event_id": "evt-smoke-1",
+        "event_type": "ShipmentCreated"
+      },
+      "partition": 2
+    }
+  },
+  "m3": {
+    "golden_count": 5,
+    "golden_total_cod_vnd": 2650000,
+    "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "merge_count": 5,
+    "merge_total_cod_vnd": 2650000,
+    "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "append_baseline_count": 12,
+    "append_baseline_total_cod_vnd": 7850000,
+    "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+    "append_count": 16,
+    "append_total_cod_vnd": 10900000,
+    "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+    "merge_matches_golden": true,
+    "append_corrupted": true,
+    "replay_extra_rows": 4
+  },
+  "m4": {
+    "lag_while_paused_bytes": 50918,
+    "alert_triggered": true,
+    "lag_after_heartbeat_bytes": 0,
+    "retained_wal_after_drop_bytes": 0
+  },
+  "m5": {
+    "v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "New required field customs_clearance_code has no default"
+      ]
+    },
+    "v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "Field cod_amount_vnd changes type from int to string"
+      ]
+    },
+    "accepted_version_count": 2
+  }
+}
